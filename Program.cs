@@ -12,12 +12,18 @@ builder.Services.AddSwaggerGen();  // 添加Swagger
 
 var app = builder.Build(); // 3. 构建应用
 
+// 移除 if 判断，让 Swagger 在所有环境下都可用
+app.MapOpenApi();
+app.UseSwagger();  // 4. 配置中间件管道// 添加Swagger
+app.UseSwaggerUI(); // 添加SwaggerUI
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
-    app.UseSwagger();  // 4. 配置中间件管道// 添加Swagger
-    app.UseSwaggerUI(); // 添加SwaggerUI
+    // 开发环境特有的配置（如果有的话）
+    //app.MapOpenApi();
+    //app.UseSwagger();  // 4. 配置中间件管道// 添加Swagger
+    //app.UseSwaggerUI(); // 添加SwaggerUI
 }
 
 //app.UseHttpsRedirection();// 本地开发时暂时禁用

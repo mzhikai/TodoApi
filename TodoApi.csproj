@@ -4,6 +4,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+	  <ContainerRepository>todoapi</ContainerRepository>
+	  <ContainerImageTags>1.0.0;latest</ContainerImageTags>
   </PropertyGroup>
 
   <ItemGroup>
